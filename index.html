@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatWave - Seu Player de Música</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="brand">BeatWave</span>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Início</a></li>
+                    <li><a href="#">Playlists</a></li>
+                    <li><a href="#">Favoritos</a></li>
+                </ul>
+            </nav>
+
+            <div class="search">
+                <input type="search" id="busca" placeholder="Buscar músicas, artistas ou álbuns...">
+                <button type="button" aria-label="Buscar">🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="musicas-lista">
+            <h2>Músicas Populares</h2>
+            <div id="lista-de-musicas">
+                <!-- Músicas serão inseridas aqui via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <div class="player-fixed">
+        <div class="player-info">
+            <button class="player-btn" id="prevBtn" aria-label="Anterior">⏮️</button>
+            <button class="player-btn play" id="playPauseBtn" aria-label="Tocar/Pausar">▶️</button>
+            <button class="player-btn" id="nextBtn" aria-label="Próxima">⏭️</button>
+            
+            <div class="track-meta">
+                <span id="track-title">Selecione uma música</span>
+                <span id="track-artist"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

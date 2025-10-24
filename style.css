@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #00b4d8;
+    --bg-dark: #1e1e3f;
+    --text-light: #ffffff;
+    --text-muted: #9aa0b4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, var(--bg-dark) 0%, #15152b 100%);
+    color: var(--text-light);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 80px; /* Espaço para o player fixo */
+    padding-top: 60px; /* Espaço para o header fixo */
+}
+
+/* Header */
+.site-header {
+    background: rgba(30, 30, 63, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.logo .brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-shadow: 0 0 20px rgba(0, 180, 216, 0.3);
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.main-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background: rgba(0, 180, 216, 0.1);
+    color: var(--primary-color);
+}
+
+.search {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.search input {
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    width: 300px;
+    transition: all 0.3s ease;
+}
+
+.search input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+}
+
+.search button {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.search button:hover {
+    color: var(--primary-color);
+}
+
+/* Main content */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.musicas-lista h2 {
+    margin-bottom: 2rem;
+    color: var(--text-light);
+    font-size: 1.8rem;
+}
+
+#lista-de-musicas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.musica-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.musica-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(0, 180, 216, 0.1);
+}
+
+.musica-card .capa {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.musica-card .meta {
+    flex: 1;
+}
+
+.musica-card .titulo {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--text-light);
+}
+
+.musica-card .artista {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Player fixo */
+.player-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(18, 18, 34, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.player-info {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.player-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: var(--primary-color);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.player-btn:hover {
+    background: rgba(0, 180, 216, 0.2);
+    transform: scale(1.1);
+}
+
+.player-btn.play {
+    width: 52px;
+    height: 52px;
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 0 20px rgba(0, 180, 216, 0.4);
+}
+
+.track-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+#track-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+#track-artist {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .header-inner {
+        flex-wrap: wrap;
+    }
+    
+    .search {
+        order: 3;
+        width: 100%;
+    }
+    
+    .search input {
+        width: 100%;
+    }
+    
+    .main-nav ul {
+        gap: 1rem;
+    }
+    
+    #lista-de-musicas {
+        grid-template-columns: 1fr;
+    }
+    
+    .player-info {
+        gap: 1rem;
+    }
+    
+    .player-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .player-btn.play {
+        width: 46px;
+        height: 46px;
+    }
+}
